@@ -1,0 +1,15 @@
+# Dependency folders (The heavy stuff)
+node_modules/
+Admin/node_modules/
+Admin\ Register/node_modules/
+Backend-code/node_modules/
+nexusshop/node_modules/
+
+# Secrets (Your Database passwords)
+.env
+Backend-code/.env
+
+# Environment/Build files
+dist/
+build/
+.DS_Store
