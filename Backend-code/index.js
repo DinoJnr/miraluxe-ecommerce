@@ -21,7 +21,7 @@ mongoose
     console.log(err);
   });
 
-const PORT = process.env.PORT;
+const PORT = process.env.PORT || 10000;
 const userRouter = require("./routes/user.route");
 const adminRouter = require("./routes/admin.route");
 const uploadRouter = require("./routes/upload.route");
