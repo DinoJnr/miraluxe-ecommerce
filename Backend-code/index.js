@@ -1,11 +1,20 @@
 const express = require("express");
 const path = require("path");
-require("dotenv").config({ path: path.join(__dirname, ".env") });
-const app = express();
-// require("dotenv").config();
 const cors = require("cors");
 const mongoose = require("mongoose");
-app.use(cors());
+
+
+require("dotenv").config(); 
+
+const app = express();
+
+
+app.use(cors({
+  origin: "*", 
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+  allowedHeaders: ["Content-Type", "Authorization"]
+}));
+
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
@@ -22,6 +31,7 @@ mongoose
   });
 
 const PORT = process.env.PORT || 10000;
+
 const userRouter = require("./routes/user.route");
 const adminRouter = require("./routes/admin.route");
 const uploadRouter = require("./routes/upload.route");
@@ -30,11 +40,12 @@ const orderRouter = require("./routes/order.route");
 app.use("/user", userRouter);
 app.use("/upload", uploadRouter);
 app.use("/admin", adminRouter);
-app.use("/order" , orderRouter)
+app.use("/order", orderRouter);
+
 app.listen(PORT, (err) => {
   if (err) {
     console.log("App is not working!!!!!!:" + PORT);
   } else {
-    console.log("App has started running");
+    console.log(`App has started running on port ${PORT}`);
   }
 });
