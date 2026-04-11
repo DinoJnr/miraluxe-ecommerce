@@ -12,6 +12,7 @@ import {
   Calendar,
   RotateCcw,
 } from "lucide-react";
+const MiraLuxe_Api = "https://miraluxe-ecommerce-2.onrender.com";
 
 const SortedInquiries = () => {
   const [selectedInquiry, setSelectedInquiry] = useState(null);
@@ -23,7 +24,7 @@ const SortedInquiries = () => {
     const fetchSorted = async () => {
       try {
         const response = await axios.get(
-          "http://localhost:5400/user/inquiriesresolved",
+          `${MiraLuxe_Api}/user/inquiriesresolved`,
         );
         setSortedInquiries(response.data.inquiries);
       } catch (error) {

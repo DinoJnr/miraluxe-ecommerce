@@ -3,6 +3,7 @@ import axios from "axios";
 import { Mail, Phone, MapPin, ArrowRight } from "lucide-react";
 import Miraluxeheader from "./Miraluxeheader";
 import MiraLuxeFooter from "./MiraLuxeFooter";
+const MiraLuxe_Api = "https://miraluxe-ecommerce-2.onrender.com";
 
 const Miraluxecontact = () => {
 
@@ -26,7 +27,7 @@ const Miraluxecontact = () => {
     setLoading(true);
     try {
       const response = await axios.post(
-        "http://localhost:5400/user/inquiry",
+        `${MiraLuxe_Api}/user/inquiry`,
         formData,
       );
       if (response.status === 201) {

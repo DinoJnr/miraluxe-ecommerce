@@ -3,6 +3,7 @@ import axios from "axios";
 import MiraluxeAdminSidebar from "./MiraluxeAdminSidebar";
 import MiraluxeAdminTopNav from "./MiraluxeAdminTopNav";
 import { Eye, X, Send, User, Clock, ChevronRight } from "lucide-react";
+const MiraLuxe_Api = "https://miraluxe-ecommerce-2.onrender.com";
 
 const PendingInquiries = () => {
   const [selectedInquiry, setSelectedInquiry] = useState(null);
@@ -15,7 +16,7 @@ const PendingInquiries = () => {
     const fetchInquiries = async () => {
       try {
         const response = await axios.get(
-          "http://localhost:5400/user/inquiriespending",
+          `${MiraLuxe_Api}/user/inquiriespending`,
         );
         setInquiries(response.data.inquiries);
       } catch (error) {
@@ -30,7 +31,7 @@ const PendingInquiries = () => {
   const handleSendReply = async () => {
     try {
       await axios.put(
-        `http://localhost:5400/user/inquiry/${selectedInquiry._id}`,
+        `${MiraLuxe_Api}/user/inquiry/${selectedInquiry._id}`,
         {
           reply: replyText,
           status: "Resolved",

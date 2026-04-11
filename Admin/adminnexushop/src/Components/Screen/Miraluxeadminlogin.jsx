@@ -10,7 +10,7 @@ import {
   ShieldCheck,
   ArrowLeft,
 } from "lucide-react";
-
+const MiraLuxe_Api = "https://miraluxe-ecommerce-2.onrender.com";
 const Miraluxeadminlogin = () => {
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
@@ -32,7 +32,7 @@ const Miraluxeadminlogin = () => {
     setError("");
 
     try {
-      const response = await axios.post("http://localhost:5400/admin/login", {
+      const response = await axios.post(`${MiraLuxe_Api}/admin/login`, {
         email: formData.email,
         password: formData.password,
       });

@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import MiraluxeAdminSidebar from "./MiraluxeAdminSidebar";
 import MiraluxeAdminTopNav from "./MiraluxeAdminTopNav";
+const MiraLuxe_Api = "https://miraluxe-ecommerce-2.onrender.com";
 
 const MiraluxeDeliveredOrders = () => {
   const [activeTab, setActiveTab] = useState("Delivered");
@@ -27,7 +28,7 @@ const MiraluxeDeliveredOrders = () => {
 
   const fetchDelivered = async () => {
     try {
-      const res = await axios.get("http://localhost:5400/order/delivered-all");
+      const res = await axios.get(`${MiraLuxe_Api}/order/delivered-all`);
       setDeliveredOrders(res.data.orders || []);
     } catch (err) {
       console.error("Fetch Error:", err);
@@ -40,7 +41,7 @@ const MiraluxeDeliveredOrders = () => {
 
   const handleArchive = async (id) => {
     try {
-      await axios.post(`http://localhost:5400/order/archive/${id}`);
+      await axios.post(`${MiraLuxe_Api}/order/archive/${id}`);
       setDeliveredOrders((prev) =>
         prev.filter((order) => (order._id || order.orderId) !== id),
       );
@@ -54,7 +55,7 @@ const MiraluxeDeliveredOrders = () => {
   const handleReturnToProcessing = async (id) => {
     try {
       await axios.post(
-        `http://localhost:5400/order/return-to-processing/${id}`,
+        `${MiraLuxe_Api}/order/return-to-processing/${id}`,
       );
       setDeliveredOrders((prev) =>
         prev.filter((order) => (order._id || order.orderId) !== id),
@@ -68,7 +69,7 @@ const MiraluxeDeliveredOrders = () => {
 
   const handleArchiveAll = async () => {
     try {
-      await axios.post("http://localhost:5400/order/archive-all");
+      await axios.post(`${MiraLuxe_Api}/order/archive-all`);
       setDeliveredOrders([]);
     } catch (err) {
       alert("Bulk archive failed");

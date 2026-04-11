@@ -4,7 +4,7 @@ import Miraluxeheader from "./Miraluxeheader";
 import MiraLuxeFooter from "./MiraLuxeFooter";
 import { ChevronDown, CreditCard } from "lucide-react";
 import axios from "axios";
-
+const MiraLuxe_Api = "https://miraluxe-ecommerce-2.onrender.com";
 const Miraluxecheckout = () => {
   const [cartItems, setCartItems] = useState([]);
   const [formData, setFormData] = useState({
@@ -47,7 +47,7 @@ const Miraluxecheckout = () => {
     try {
       console.log("SENDING ORDER TO BACKEND...");
 
-      const response = await axios.post("http://localhost:5400/order/verify", {
+      const response = await axios.post(`${MiraLuxe_Api}/order/verify`, {
         reference: "MLX-" + Date.now(),
         formData: formData,
         cartItems: cartItems,

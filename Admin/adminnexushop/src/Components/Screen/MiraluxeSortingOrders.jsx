@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import MiraluxeAdminSidebar from "./MiraluxeAdminSidebar";
 import MiraluxeAdminTopNav from "./MiraluxeAdminTopNav";
-
+const MiraLuxe_Api = "https://miraluxe-ecommerce-2.onrender.com";
 const MiraluxeSortingOrders = () => {
   const [activeTab, setActiveTab] = useState("Sorting");
   const [sortingOrders, setSortingOrders] = useState([]);
@@ -30,7 +30,7 @@ const MiraluxeSortingOrders = () => {
     try {
       setLoading(true);
       const res = await axios.get(
-        "http://localhost:5400/order/accepted-orders",
+        `${MiraLuxe_Api}/order/accepted-orders`,
       );
       if (res.data.success) {
         console.log("RAW ORDER DATA:", res.data.orders);
@@ -49,7 +49,7 @@ const MiraluxeSortingOrders = () => {
 
   const handleProcess = async (id) => {
     try {
-      await axios.post(`http://localhost:5400/order/process/${id}`);
+      await axios.post(`${MiraLuxe_Api}/order/process/${id}`);
 
       setSortingOrders((prev) => prev.filter((order) => order._id !== id));
       setSelectedOrder(null);

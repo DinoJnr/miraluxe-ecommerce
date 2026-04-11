@@ -16,6 +16,7 @@ import {
   Users,
 } from "lucide-react";
 import axios from "axios";
+const MiraLuxe_Api = "https://miraluxe-ecommerce-2.onrender.com";
 
 const MiraluxeAllProducts = () => {
   const [activeTab, setActiveTab] = useState("All Products");
@@ -28,7 +29,7 @@ const MiraluxeAllProducts = () => {
   useEffect(() => {
     const fetchAtelierData = async () => {
       try {
-        const res = await axios.get("http://localhost:5400/upload/allproducts");
+        const res = await axios.get(`${MiraLuxe_Api}/upload/allproducts`);
         const data = res.data.products || res.data;
         setProducts(data);
       } catch (err) {
@@ -51,7 +52,7 @@ const MiraluxeAllProducts = () => {
     if (confirmDelete) {
       try {
         const res = await axios.delete(
-          `http://localhost:5400/upload/delete/${id}`,
+          `${MiraLuxe_Api}/upload/delete/${id}`,
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem("adminToken")}`,
@@ -78,7 +79,7 @@ const MiraluxeAllProducts = () => {
 
     try {
       const response = await axios.patch(
-        `http://localhost:5400/upload/status/${id}`,
+        `${MiraLuxe_Api}/upload/status/${id}`,
         {
           status: newStatus,
         },

@@ -12,6 +12,7 @@ import {
   TrendingUp,
   Users,
 } from "lucide-react";
+const MiraLuxe_Api = "https://miraluxe-ecommerce-2.onrender.com";
 
 const MiraluxeAdminDashboard = () => {
   const [activeTab, setActiveTab] = useState("Dashboard");
@@ -29,7 +30,7 @@ const MiraluxeAdminDashboard = () => {
     const fetchDashboardData = async () => {
       try {
         const response = await axios.get(
-          "http://localhost:5400/upload/dashboard-stats",
+          `${MiraLuxe_Api}/upload/dashboard-stats`,
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem("adminToken")}`,

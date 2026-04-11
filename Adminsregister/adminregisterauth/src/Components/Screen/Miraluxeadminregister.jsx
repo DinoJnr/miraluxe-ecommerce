@@ -12,6 +12,7 @@ import {
   X,
   Hash,
 } from "lucide-react";
+const MiraLuxe_Api = "https://miraluxe-ecommerce-2.onrender.com";
 
 const Miraluxeadminregister = () => {
   const navigate = useNavigate();
@@ -51,7 +52,7 @@ const Miraluxeadminregister = () => {
     e.preventDefault();
     try {
       const response = await axios.post(
-        "http://localhost:5400/admin/register",
+        `${MiraLuxe_Api}/admin/register`,
         {
           adminId: formData.adminId,
           email: formData.email,

@@ -14,6 +14,7 @@ import {
   X,
   ArrowLeft,
 } from "lucide-react";
+const MiraLuxe_Api = "https://miraluxe-ecommerce-2.onrender.com";
 
 const MiraluxeUserProfile = () => {
   const navigate = useNavigate();
@@ -43,7 +44,7 @@ const MiraluxeUserProfile = () => {
         setLoading(true);
 
         const response = await axios.get(
-          `http://localhost:5400/upload/profile/${id}`,
+          `${MiraLuxe_Api}/upload/profile/${id}`,
         );
 
         if (response.data) {
@@ -96,7 +97,7 @@ const MiraluxeUserProfile = () => {
     try {
       const adminEmail = localStorage.getItem("adminEmail");
       const response = await axios.patch(
-        `http://localhost:5400/upload/profile/update/${adminEmail}`,
+        `${MiraLuxe_Api}/upload/profile/update/${adminEmail}`,
         formData,
         {
           headers: { "Content-Type": "multipart/form-data" },

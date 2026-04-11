@@ -18,7 +18,7 @@ import {
 import MiraluxeAdminSidebar from "./MiraluxeAdminSidebar";
 import MiraluxeAdminTopNav from "./MiraluxeAdminTopNav";
 import axios from "axios";
-
+const MiraLuxe_Api = "https://miraluxe-ecommerce-2.onrender.com";
 const MiraluxeAdminOrders = () => {
   const [activeTab, setActiveTab] = useState("Orders");
   const [orders, setOrders] = useState([]);
@@ -30,7 +30,7 @@ const MiraluxeAdminOrders = () => {
     const fetchOrders = async () => {
       try {
         setLoading(true);
-        const res = await axios.get("http://localhost:5400/order/allorders");
+        const res = await axios.get(`${MiraLuxe_Api}/order/allorders`);
         if (res.data.success) {
           setOrders(res.data.orders);
         }

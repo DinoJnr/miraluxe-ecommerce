@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import MiraluxeAdminSidebar from "./MiraluxeAdminSidebar";
 import MiraluxeAdminTopNav from "./MiraluxeAdminTopNav";
+const MiraLuxe_Api = "https://miraluxe-ecommerce-2.onrender.com";
 
 const MiraluxeReceivedArchive = () => {
   const [activeTab, setActiveTab] = useState("Received");
@@ -29,7 +30,7 @@ const MiraluxeReceivedArchive = () => {
 
   const fetchArchive = async () => {
     try {
-      const res = await axios.get("http://localhost:5400/order/archived-all");
+      const res = await axios.get(`${MiraLuxe_Api}/order/archived-all`);
       setArchivedOrders(res.data.orders || []);
     } catch (err) {
       console.error("Vault Access Error:", err);
@@ -45,7 +46,7 @@ const MiraluxeReceivedArchive = () => {
       window.confirm("PERMANENT ACTION: Wipe this acquisition from the vault?")
     ) {
       try {
-        await axios.delete(`http://localhost:5400/order/purge/${id}`);
+        await axios.delete(`${MiraLuxe_Api}/order/purge/${id}`);
         setArchivedOrders((prev) =>
           prev.filter((o) => (o._id || o.orderId) !== id),
         );
@@ -58,7 +59,7 @@ const MiraluxeReceivedArchive = () => {
 
   const handleRestore = async (id) => {
     try {
-      await axios.post(`http://localhost:5400/order/restore/${id}`);
+      await axios.post(`${MiraLuxe_Api}/order/restore/${id}`);
       setArchivedOrders((prev) =>
         prev.filter((o) => (o._id || o.orderId) !== id),
       );

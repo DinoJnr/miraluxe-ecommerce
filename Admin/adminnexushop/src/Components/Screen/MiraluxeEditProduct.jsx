@@ -17,6 +17,7 @@ import {
   Users,
   Package,
 } from "lucide-react";
+const MiraLuxe_Api = "https://miraluxe-ecommerce-2.onrender.com";
 
 const MiraluxeEditProduct = () => {
   const { id } = useParams();
@@ -60,7 +61,7 @@ const MiraluxeEditProduct = () => {
     const fetchProduct = async () => {
       try {
         const response = await axios.get(
-          `http://localhost:5400/upload/products/${id}`,
+          `${MiraLuxe_Api}/upload/products/${id}`,
         );
         const data = response.data.product || response.data;
 
@@ -117,7 +118,7 @@ const MiraluxeEditProduct = () => {
       );
 
       const token = localStorage.getItem("adminToken");
-      await axios.put(`http://localhost:5400/upload/products/${id}`, formData, {
+      await axios.put(`${MiraLuxe_Api}/upload/products/${id}`, formData, {
         headers: {
           "Content-Type": "multipart/form-data",
           Authorization: `Bearer ${token}`,

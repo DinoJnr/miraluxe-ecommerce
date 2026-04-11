@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import MiraluxeAdminSidebar from "./MiraluxeAdminSidebar";
 import MiraluxeAdminTopNav from "./MiraluxeAdminTopNav";
+const MiraLuxe_Api = "https://miraluxe-ecommerce-2.onrender.com";
 
 const MiraluxePendingOrders = () => {
   const [activeTab, setActiveTab] = useState("Pending");
@@ -24,7 +25,7 @@ const MiraluxePendingOrders = () => {
   const fetchPendingOrders = async () => {
     try {
       setLoading(true);
-      const response = await axios.get("http://localhost:5400/order/pending");
+      const response = await axios.get(`${MiraLuxe_Api}/order/pending`);
       setPendingOrders(response.data.orders || []);
     } catch (error) {
       console.error("Error fetching orders:", error);
@@ -39,7 +40,7 @@ const MiraluxePendingOrders = () => {
 
   const handleAccept = async (id) => {
     try {
-      await axios.post(`http://localhost:5400/order/accept-one/${id}`);
+      await axios.post(`${MiraLuxe_Api}/order/accept-one/${id}`);
       setPendingOrders((prev) => prev.filter((order) => order._id !== id));
       setSelectedOrder(null);
     } catch (error) {
@@ -50,7 +51,7 @@ const MiraluxePendingOrders = () => {
   const handleReject = async (id) => {
     if (!window.confirm("Archive this request as rejected?")) return;
     try {
-      await axios.post(`http://localhost:5400/order/reject-one/${id}`);
+      await axios.post(`${MiraLuxe_Api}/order/reject-one/${id}`);
       setPendingOrders((prev) => prev.filter((order) => order._id !== id));
       setSelectedOrder(null);
     } catch (error) {
@@ -61,7 +62,7 @@ const MiraluxePendingOrders = () => {
   const handleAcceptAll = async () => {
     if (!window.confirm("Authorize all pending acquisitions?")) return;
     try {
-      await axios.post("http://localhost:5400/order/accept-all");
+      await axios.post(`${MiraLuxe_Api}/order/accept-all`);
       setPendingOrders([]);
     } catch (error) {
       alert("Bulk authorization failed");

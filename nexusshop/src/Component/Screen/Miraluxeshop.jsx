@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import Miraluxeheader from "./Miraluxeheader";
 import MiraLuxeFooter from "./MiraLuxeFooter";
 import axios from "axios";
+const MiraLuxe_Api = "https://miraluxe-ecommerce-2.onrender.com";
 
 const Miraluxeshop = () => {
   const navigate = useNavigate();
@@ -15,7 +16,7 @@ const Miraluxeshop = () => {
   useEffect(() => {
     const fetchShopData = async () => {
       try {
-        const res = await axios.get("http://localhost:5400/upload/allproducts");
+        const res = await axios.get(`${MiraLuxe_Api}/upload/allproducts`);
         const data = res.data.products || res.data;
         setProducts(data);
       } catch (err) {

@@ -4,6 +4,7 @@ import MiraLuxeFooter from "./MiraLuxeFooter";
 import { Minus, Plus, ArrowRight, Trash2, AlertCircle } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
+
 const Miraluxecart = () => {
   const navigate = useNavigate();
   const [cartItems, setCartItems] = useState([]);

@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import MiraluxeAdminSidebar from "./MiraluxeAdminSidebar";
 import MiraluxeAdminTopNav from "./MiraluxeAdminTopNav";
+const MiraLuxe_Api = "https://miraluxe-ecommerce-2.onrender.com";
 
 const MiraluxeOrderProcessing = () => {
   const [activeTab, setActiveTab] = useState("Processing");
@@ -29,7 +30,7 @@ const MiraluxeOrderProcessing = () => {
 
   const fetchOrders = async () => {
     try {
-      const res = await axios.get("http://localhost:5400/order/sorted-all");
+      const res = await axios.get(`${MiraLuxe_Api}/order/sorted-all`);
       setProcessingOrders(res.data.orders || []);
     } catch (err) {
       console.error("Fetch Error:", err);
@@ -42,7 +43,7 @@ const MiraluxeOrderProcessing = () => {
 
   const handleDispatch = async (id) => {
     try {
-      await axios.post(`http://localhost:5400/order/dispatch/${id}`);
+      await axios.post(`${MiraLuxe_Api}/order/dispatch/${id}`);
       setProcessingOrders((prev) =>
         prev.filter((order) => (order._id || order.orderId) !== id),
       );
@@ -55,7 +56,7 @@ const MiraluxeOrderProcessing = () => {
 
   const handleReturnToSorting = async (id) => {
     try {
-      await axios.post(`http://localhost:5400/order/return-to-sorting/${id}`);
+      await axios.post(`${MiraLuxe_Api}/order/return-to-sorting/${id}`);
       setProcessingOrders((prev) =>
         prev.filter((order) => (order._id || order.orderId) !== id),
       );
@@ -68,7 +69,7 @@ const MiraluxeOrderProcessing = () => {
 
   const handleDispatchAll = async () => {
     try {
-      await axios.post("http://localhost:5400/order/dispatch-all");
+      await axios.post(`${MiraLuxe_Api}/order/dispatch-all`);
       setProcessingOrders([]);
     } catch (err) {
       alert("Bulk dispatch failed");
@@ -77,7 +78,7 @@ const MiraluxeOrderProcessing = () => {
 
   const handleRejectAllToSorting = async () => {
     try {
-      await axios.post("http://localhost:5400/order/return-all-to-sorting");
+      await axios.post(`${MiraLuxe_Api}/order/return-all-to-sorting`);
       setProcessingOrders([]);
     } catch (err) {
       alert("Bulk return failed");

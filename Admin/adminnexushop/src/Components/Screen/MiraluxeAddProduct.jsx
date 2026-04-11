@@ -16,6 +16,8 @@ import {
 } from "lucide-react";
 import axios from "axios";
 
+const MiraLuxe_Api = "https://miraluxe-ecommerce-2.onrender.com";
+
 const MiraluxeAddProduct = () => {
   const [activeTab, setActiveTab] = useState("Add Product");
 
@@ -89,7 +91,7 @@ const MiraluxeAddProduct = () => {
 
     try {
       const res = await axios.post(
-        "http://localhost:5400/upload/addproduct",
+      `${MiraLuxe_Api}/upload/addproduct`,
         formData,
         {
           headers: { "Content-Type": "multipart/form-data" },
