@@ -63,7 +63,7 @@ const Miraluxecart = () => {
 
       <main className="flex-1 pt-32 pb-20 px-6 lg:px-16 max-w-7xl mx-auto w-full">
         <header className="mb-16">
-          <h1 className="text-4xl font-serif italic mb-2">Your Bag</h1>
+          <h1 className="text-4xl font-serif italic mb-2">Your Cart</h1>
           <p className="text-[10px] uppercase tracking-[0.3em] text-slate-400">
             {cartItems.length} styles selected
           </p>
@@ -199,7 +199,7 @@ const Miraluxecart = () => {
                 >
                   <span className="text-[10px] uppercase tracking-[0.4em] font-bold">
                     {hasOutOfStockItems
-                      ? "Clear bag to proceed"
+                      ? "Clear cart to proceed"
                       : "Proceed to Checkout"}
                   </span>
                   {!hasOutOfStockItems && <ArrowRight size={14} />}
@@ -210,7 +210,7 @@ const Miraluxecart = () => {
         ) : (
           <div className="text-center py-40">
             <p className="font-serif italic text-2xl text-slate-400 mb-8">
-              Your bag is as light as silk.
+              Your cart is as light as silk.
             </p>
             <button
               onClick={() => navigate("/miraluxe/shop")}
