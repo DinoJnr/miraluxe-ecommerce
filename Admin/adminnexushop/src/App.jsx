@@ -22,7 +22,7 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/miraluxe/admin/login" element={<Miraluxeadminlogin />} />
+        <Route path="/" element={<Miraluxeadminlogin />} />
         {/* <Route path="/miraluxe/admin/register" element={<Miraluxeadminregister />} /> */}
         <Route
           path="/miraluxe/admin/forgotpassword"
