@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { ShoppingBag, Heart, Menu, X } from "lucide-react";
 import MiraLuxeFooter from "./MiraLuxeFooter";
 import Miraluxeheader from "./Miraluxeheader";
 
 const MiraLuxeHome = () => {
   const [isScrolled, setIsScrolled] = useState(false);
-
-  // Effect to handle navbar background change on scroll
+ const navigate = useNavigate();
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
@@ -14,7 +14,9 @@ const MiraLuxeHome = () => {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
+const collection = ()=>{
+  navigate("/miraluxe/collection");
+}
   return (
     <div className="relative min-h-screen bg-[#F9F6F2] font-sans overflow-x-hidden">
       <Miraluxeheader></Miraluxeheader>
@@ -44,7 +46,7 @@ const MiraLuxeHome = () => {
             those who appreciate the finer details of modern silhouettes.
           </p>
 
-          <button className="group relative px-12 py-4 bg-[#1A1A1A] text-white overflow-hidden transition-all duration-300 hover:pr-16">
+          <button onClick={collection} className="group relative px-12 py-4 bg-[#1A1A1A] text-white overflow-hidden transition-all duration-300 hover:pr-16">
             <span className="relative z-10 text-xs uppercase tracking-[0.4em] font-bold">
               Shop Now
             </span>
