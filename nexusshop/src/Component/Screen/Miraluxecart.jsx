@@ -174,7 +174,7 @@ const Miraluxecart = () => {
                   <div className="flex justify-between">
                     <span>Subtotal</span>
                     <span className="text-black">
-                      ${subtotal.toLocaleString()}
+                      ₦{subtotal.toLocaleString()}
                     </span>
                   </div>
                   <div className="flex justify-between items-baseline pt-2 border-t border-black/5">
@@ -182,7 +182,7 @@ const Miraluxecart = () => {
                       Grand Total
                     </span>
                     <span className="text-2xl font-serif italic text-black">
-                      ${subtotal.toLocaleString()}
+                      ₦{subtotal.toLocaleString()}
                     </span>
                   </div>
                 </div>
